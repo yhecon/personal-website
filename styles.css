@@ -408,3 +408,17 @@ footer p { margin: 0; font-size: 0.8rem; }
   .profile-card { width: 100%; }
   .lab-grid { grid-template-columns: 1fr; }
 }
+
+.ai-round-page .participation-intro { margin-bottom: 22px; }
+.ai-round-page .prompt-example { margin: 20px 0; color: var(--ink-soft); }
+.prompt-example summary { font-weight: 650; cursor: pointer; }
+.prompt-example p { margin: 10px 0 0; }
+.ai-fields { display: grid; gap: 16px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.ai-fields legend { padding: 0; margin-bottom: 14px; font-size: 1.16rem; font-weight: 700; }
+.ai-fields input[readonly] { background: #f5f4f1; }
+.ai-fields textarea { min-height: 75px; }
+.ai-round-page [hidden] { display: none; }
+.round-status { margin: 0; color: var(--signal); }
+.round-status:empty { display: none; }
+.round-receipt a { display: inline-block; margin: 12px; }
+.no-numbers { font-size: .9rem; }

@@ -36,3 +36,9 @@ The site design immediately before the August 2026 redesign is preserved in the 
 - Add `assets/cv.pdf`.
 - Add a profile photo.
 - Add final paper links, Google Scholar link, and office-hour booking link.
+
+## AI classroom submissions
+
+The three AI experiments in Research Demos collect one round per submission. In the Netlify project, open **Blobs → ai-classroom-rounds → rounds**. The three subfolders are `fixed-sharing`, `variable-sharing`, and `fruit-budget`. Each JSON file contains a server timestamp and one record. Group observations by participation code, platform, model version, experiment and round. Students can enter the next round on the same page. Submissions are accessible through the site's Netlify account. Synthetic deployment checks use a separate `checks` folder.
+
+For a private CSV export, run `npm ci` in a local checkout, supply the project ID and a Netlify access token through `NETLIFY_SITE_ID` and `NETLIFY_AUTH_TOKEN`, then run `node tools/export-ai-rounds.mjs /absolute/private/path/rounds.csv`. Choose a new file outside the website directory. The export excludes deployment checks.

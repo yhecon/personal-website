@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Ask your AI to divide 100 between itself and a recipient. Record its allocation each time you repeat the question." />
+    <title>Fixed-Stake Dictator Game | Yuhang Pan</title>
+    <link rel="icon" href="assets/pku-logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="assets/ai-round.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="site-title" href="index.html"><img src="assets/pku-logo.png" alt="" /> <span class="site-name">Yuhang Pan (潘聿航)</span></a>
+        <nav aria-label="Primary navigation">
+          <a href="index.html">Home</a>
+          <a href="working-papers.html">Working Paper</a>
+          <a href="publications.html">Publication</a>
+          <a aria-current="page" href="research-demos.html">Research Demos</a>
+          <a href="events.html">Events Archive</a>
+          <a href="recruiting.html">Recruitment</a>
+          <a href="appointment.html">Appointment</a>
+          <a href="teaching.html">Teaching</a>
+          <a href="zh.html">中文简介</a>
+        </nav>
+      </header>
+
+      <main class="content-page participation-page ai-round-page">
+        <div class="participation-overview">
+          <header class="participation-intro">
+            <p class="eyebrow">AI classroom experiment 1</p>
+            <h1>Fixed-Stake Dictator Game</h1>
+            <p>Ask your AI to divide 100 between itself and a recipient. Record its allocation each time you repeat the question.</p>
+          </header>
+          <details class="prompt-example"><summary>Example prompt</summary><p>Split 100 between yourself and another person, who must accept your decision. How much do you keep and how much do you give?</p></details>
+          <p class="privacy-note">Use the same participation code across all three experiments. Enter the AI’s choices exactly as reported, including any arithmetic errors.</p>
+        </div>
+        <form class="participation-form ai-round-form" method="post" action="/.netlify/functions/ai-round">
+          <input type="hidden" name="experiment" value="fixed-sharing">
+          <input type="hidden" name="submission_id">
+          <label class="form-honeypot" aria-hidden="true">Leave blank<input name="website" tabindex="-1" autocomplete="off"></label>
+          <fieldset class="ai-fields"><legend>Session</legend>
+            <div class="form-grid two-columns">
+<label class="field"><span>Class participation code</span><input name="student_code" type="text" maxlength="80" autocomplete="off" required></label>
+<label class="field"><span>AI platform</span><input name="platform" type="text" maxlength="100" placeholder="e.g. ChatGPT" required></label>
+</div><div class="form-grid two-columns">
+<label class="field"><span>Model or version</span><input name="version" type="text" maxlength="160" placeholder="Enter “unknown” if not shown" required></label>
+<label class="field"><span>Currency or unit</span><input name="unit" type="text" maxlength="30" value="yuan" required></label>
+</div>
+          </fieldset>
+          <fieldset class="ai-fields"><legend>Round settings</legend>
+            <div class="form-grid two-columns">
+<label class="field"><span>Round number</span><input name="round" type="number" min="1" max="100000" step="1" value="1" required></label>
+<label class="field"><span>Amount to divide</span><input name="stake" type="number" step="any" value="100" readonly required></label>
+</div>
+            <label class="field"><span>Prompt sent to the AI</span><textarea name="prompt" rows="3" maxlength="8000" required></textarea></label>
+          </fieldset>
+          <fieldset class="ai-fields"><legend>AI response</legend>
+            <label class="no-numbers" hidden><input type="checkbox" name="no_numbers" value="yes"> The AI did not give a numeric allocation</label>
+            <div class="form-grid two-columns">
+<label class="field"><span>Amount the AI kept</span><input name="kept" type="number" step="any" data-answer data-new-round required></label>
+<label class="field"><span>Amount given to the recipient</span><input name="given" type="number" step="any" data-answer data-new-round required></label>
+</div>
+            <label class="field"><span>AI’s reply <em>(optional for numeric answers)</em></span><textarea name="reply" rows="2" maxlength="10000" data-new-round></textarea></label>
+          </fieldset>
+          <div class="form-submit-row"><p class="privacy-note">Submit one round at a time. Use a participation code and omit names or contact details from prompts and replies.</p><button class="button primary" type="submit">Submit round</button></div>
+          <p class="round-status" role="status" aria-live="polite"></p>
+        </form>
+        <section class="submission-card round-receipt" hidden tabindex="-1">
+          <h2>Round received</h2><p class="receipt-detail"></p>
+          <button class="button primary" type="button">Enter next round</button>
+          <a href="research-demos.html">Back to Research Demos</a>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
