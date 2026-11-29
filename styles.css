@@ -416,6 +416,7 @@ footer p { margin: 0; font-size: 0.8rem; }
 .prompt-example summary, .row-extras summary { color: var(--signal); font-weight: 650; cursor: pointer; }
 .prompt-example p { margin: 8px 0; }
 .sheet-session { max-width: 600px; margin-bottom: 30px; }
+.group-prompt { grid-column: 1 / -1; }
 .ai-round-form h2 { margin-bottom: 4px; }
 .sheet-help { font-size: .94rem; color: var(--ink-soft); }
 .round-sheet { width: 100%; border-collapse: collapse; font-size: .9rem; }
@@ -423,10 +424,6 @@ footer p { margin: 0; font-size: 0.8rem; }
 .round-sheet thead th { color: var(--ink-soft); font-size: .8rem; }
 .round-sheet tbody tr { border-top: 1px solid var(--line); }
 .round-sheet tbody th { width: 4%; padding-top: 14px; color: var(--muted); }
-.round-sheet td:nth-child(2) { width: 32%; }
-.round-sheet td:nth-child(3) { width: 18%; }
-.round-sheet[data-experiment="fruit-budget"] td:nth-child(2) { width: 21%; }
-.round-sheet[data-experiment="fruit-budget"] td:nth-child(3) { width: 12%; }
 .round-sheet input:not([type=checkbox]), .round-sheet textarea { width: 100%; min-width: 0; border: 1px solid var(--line-strong); border-radius: 6px; background: white; font: inherit; color: var(--ink); padding: 7px; }
 .round-sheet textarea { resize: vertical; vertical-align: top; }
 .sheet-cell > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -444,7 +441,7 @@ footer p { margin: 0; font-size: 0.8rem; }
   .round-sheet thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .round-sheet tbody tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 12px; margin: 10px 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
   .round-sheet tbody th, .round-sheet tbody td, .round-sheet[data-experiment] tbody td { width: auto; padding: 0; }
-  .round-sheet tbody th, .round-sheet td:nth-child(2), .round-sheet .row-extras { grid-column: 1 / -1; }
+  .round-sheet tbody th, .round-sheet .row-extras { grid-column: 1 / -1; }
   .row-index::before { content: "Round "; }
   .sheet-cell > span { display: block; position: static; width: auto; height: auto; clip-path: none; font-size: .8rem; font-weight: 650; }
 }

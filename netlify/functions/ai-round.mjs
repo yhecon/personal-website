@@ -55,10 +55,14 @@ function readBatch(body) {
     throw new InputError('Submit between 1 and 20 rounds.');
   }
   if (batch.website) throw new InputError('Invalid submission.');
+  // Older sheets sent the prompt and AI in each round.
+  const group = Object.hasOwn(batch, 'prompt') || Object.hasOwn(batch, 'platform')
+    ? {prompt: batch.prompt, platform: batch.platform, version: batch.version ?? ''}
+    : {};
   const seen = new Set();
   const records = batch.rounds.map((row, index) => {
     if (!row || typeof row !== 'object' || Array.isArray(row)) throw new InputError('Invalid round.');
-    const values = {...row, experiment: batch.experiment, student_code: batch.student_code, unit: batch.unit};
+    const values = {...row, ...group, experiment: batch.experiment, student_code: batch.student_code, unit: batch.unit};
     if (batch.experiment !== 'variable-sharing') values.stake = 100;
     const params = new URLSearchParams();
     for (const [name, value] of Object.entries(values)) {

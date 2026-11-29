@@ -36,27 +36,29 @@
         <form class="ai-round-form" method="post" action="/.netlify/functions/ai-round">
           <input type="hidden" name="experiment" value="fruit-budget"><input type="hidden" name="stake" value="100">
           <label class="form-honeypot" aria-hidden="true">Leave blank<input name="website" tabindex="-1" autocomplete="off"></label>
+          <h2>Group setup</h2>
+          <p class="sheet-help">Enter your group’s AI and prompt template once for all rounds in this experiment.</p>
           <div class="sheet-session form-grid two-columns">
             <label class="field"><span>Class participation code</span><input name="student_code" maxlength="80" autocomplete="off" required></label>
             <label class="field"><span>Currency or unit</span><input name="unit" maxlength="30" value="yuan" required></label>
+            <label class="field"><span>AI type</span><input name="platform" maxlength="100" placeholder="e.g., ChatGPT or DeepSeek" required></label>
+            <label class="field"><span>Model version (optional)</span><input name="version" maxlength="160"></label>
+            <label class="field group-prompt"><span>Your group’s prompt template</span><textarea name="prompt" rows="3" maxlength="8000" placeholder="Paste your wording and use placeholders for the prices or fruit names that change." required></textarea></label>
           </div>
           <h2>Round results</h2>
-          <p class="sheet-help">Enter up to 20 rounds, one per row. Leave unused rows blank. Under Details you can add the model version, paste the original reply, or record a nonnumeric answer.</p>
+          <p class="sheet-help">Enter up to 20 rounds, one per row. Leave unused rows blank. Under Details you can paste the AI’s original reply or record a nonnumeric answer.</p>
           <noscript><p>Enable JavaScript for the 20-row sheet, or submit one numeric round at a time below.</p></noscript>
           <table class="round-sheet" data-experiment="fruit-budget">
-            <thead><tr><th scope="col">Round</th><th scope="col">Prompt</th><th scope="col">AI platform</th><th scope="col">Second fruit</th><th scope="col">Apple price</th><th scope="col">Other price</th><th scope="col">Apples bought</th><th scope="col">Other fruit bought</th><th scope="col">Details</th></tr></thead>
+            <thead><tr><th scope="col">Round</th><th scope="col">Second fruit</th><th scope="col">Apple price</th><th scope="col">Other price</th><th scope="col">Apples bought</th><th scope="col">Other fruit bought</th><th scope="col">Details</th></tr></thead>
             <tbody>
               <tr>
                 <th scope="row"><span class="row-index">1</span><input type="hidden" name="round" value="1"></th>
-                <td><label class="sheet-cell"><span>Prompt</span><textarea name="prompt" rows="1" maxlength="8000" data-required required></textarea></label></td>
-                <td><label class="sheet-cell"><span>AI platform</span><input type="text" name="platform" maxlength="100" data-required required></label></td>
                 <td><label class="sheet-cell"><span>Second fruit</span><input type="text" name="other_fruit" maxlength="80" data-required required></label></td>
                 <td><label class="sheet-cell"><span>Apple price</span><input type="number" name="apple_price" step="any" min="0" data-positive data-required required></label></td>
                 <td><label class="sheet-cell"><span>Other price</span><input type="number" name="other_price" step="any" min="0" data-positive data-required required></label></td>
                 <td><label class="sheet-cell"><span>Apples bought</span><input type="number" name="apples" step="any" data-answer data-required required></label></td>
                 <td><label class="sheet-cell"><span>Other fruit bought</span><input type="number" name="other_quantity" step="any" data-answer data-required required></label></td>
                 <td class="row-extras"><details><summary>Details</summary>
-                    <label class="field"><span>Model version (optional)</span><input name="version" maxlength="160"></label>
                     <label class="field"><span>AI’s original reply</span><textarea name="reply" rows="2" maxlength="10000"></textarea></label>
                     <label class="no-numbers" hidden><input type="checkbox" name="no_numbers" value="yes"> No numeric answer</label>
                   </details></td>

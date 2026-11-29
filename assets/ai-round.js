@@ -70,20 +70,23 @@ function collectRounds() {
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (submitting) return;
-  for (const field of form.querySelectorAll('.sheet-session input')) {
+  for (const field of form.querySelectorAll('.sheet-session [required]')) {
     if (!validate(field, field.value.trim() ? '' : 'Please complete this field.')) return;
   }
   const rounds = collectRounds();
   if (!rounds) return;
   if (!rounds.length) {
     status.textContent = 'Enter at least one round before submitting.';
-    body.querySelector('[name=prompt]').focus();
+    body.querySelector('[data-required]').focus();
     return;
   }
   const payload = {
     experiment: form.elements.experiment.value,
     student_code: form.elements.student_code.value.trim(),
     unit: form.elements.unit.value.trim(),
+    platform: form.elements.platform.value.trim(),
+    version: form.elements.version.value.trim(),
+    prompt: form.elements.prompt.value.trim(),
     website: form.elements.website.value,
     submission_id: submissionId,
     rounds
@@ -123,5 +126,5 @@ receipt.querySelector('button').addEventListener('click', () => {
   showRows(nextRound);
   receipt.hidden = true;
   form.hidden = false;
-  body.querySelector('[name=prompt]').focus();
+  body.querySelector('[data-required]').focus();
 });
