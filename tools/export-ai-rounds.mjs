@@ -15,8 +15,12 @@ const rows = [columns];
 for await (const {blobs} of store.list({prefix: 'rounds/', paginate: true})) {
   for (const {key} of blobs) {
     const item = await store.get(key, {type: 'json'});
-    const data = {...item.record, received_at: item.received_at, submission_id: key.split('/').pop().replace(/\.json$/, '')};
-    rows.push(columns.map(col => data[col]));
+    const id = key.split('/').pop().replace(/\.json$/, '');
+    for (const record of item.records ?? [item.record]) {
+      const submission_id = item.records ? id + ':' + record.round : id;
+      const data = {...record, received_at: item.received_at, submission_id};
+      rows.push(columns.map(col => data[col]));
+    }
   }
 }
 function csvCell(value) {

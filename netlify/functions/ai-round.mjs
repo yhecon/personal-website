@@ -28,7 +28,7 @@ function parseRound(params) {
   const noNumbers = params.get('no_numbers') === 'yes';
   const record = {
     experiment, round, stake, student_code: text('student_code', 80),
-    platform: text('platform', 100), version: text('version', 160), unit: text('unit', 30),
+    platform: text('platform', 100), version: text('version', 160, false) || 'unknown', unit: text('unit', 30),
     prompt: text('prompt', 8000), reply: text('reply', 10000, noNumbers), no_numbers: noNumbers
   };
   if (experiment === 'fruit-budget') {
@@ -44,36 +44,84 @@ function parseRound(params) {
   return record;
 }
 
+function readBatch(body) {
+  let batch;
+  try {
+    batch = JSON.parse(body);
+  } catch {
+    throw new InputError('Invalid submission format.');
+  }
+  if (!Array.isArray(batch?.rounds) || !batch.rounds.length || batch.rounds.length > 20) {
+    throw new InputError('Submit between 1 and 20 rounds.');
+  }
+  if (batch.website) throw new InputError('Invalid submission.');
+  const seen = new Set();
+  const records = batch.rounds.map((row, index) => {
+    if (!row || typeof row !== 'object' || Array.isArray(row)) throw new InputError('Invalid round.');
+    const values = {...row, experiment: batch.experiment, student_code: batch.student_code, unit: batch.unit};
+    if (batch.experiment !== 'variable-sharing') values.stake = 100;
+    const params = new URLSearchParams();
+    for (const [name, value] of Object.entries(values)) {
+      if (typeof value !== 'string' && typeof value !== 'number') throw new InputError('Invalid field in row ' + (index + 1) + '.');
+      params.set(name, String(value));
+    }
+    let record;
+    try {
+      record = parseRound(params);
+    } catch (error) {
+      if (error instanceof InputError) throw new InputError('Round ' + (index + 1) + ' in submission: ' + error.message);
+      throw error;
+    }
+    if (seen.has(record.round)) throw new InputError('Duplicate round number.');
+    seen.add(record.round);
+    return record;
+  });
+  return {records, id: batch.submission_id};
+}
+
 export default async function collect(request) {
   if (request.method !== 'POST') return new Response('Use POST.', {status: 405, headers: {Allow: 'POST'}});
-  if (!request.headers.get('content-type')?.startsWith('application/x-www-form-urlencoded')) {
-    return Response.json({error: 'Use the classroom form.'}, {status: 415});
-  }
-  if (Number(request.headers.get('content-length')) > 240000) return new Response(null, {status: 413});
+  const type = request.headers.get('content-type')?.split(';')[0].trim();
+  const batch = type === 'application/json';
+  if (!batch && type !== 'application/x-www-form-urlencoded') return Response.json({error: 'Use the classroom form.'}, {status: 415});
+  const limit = batch ? 2000000 : 240000;
+  if (Number(request.headers.get('content-length')) > limit) return new Response(null, {status: 413});
   const body = await request.text();
-  if (body.length > 240000) return new Response(null, {status: 413});
-  const params = new URLSearchParams(body);
-  if (params.get('website')) return new Response(null, {status: 400});
+  if (Buffer.byteLength(body) > limit) return new Response(null, {status: 413});
   try {
-    const record = parseRound(params);
-    const id = params.get('submission_id') || randomUUID();
-    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
+    let id, payload, first, count;
+    if (batch) {
+      const submission = readBatch(body);
+      id = submission.id;
+      payload = {records: submission.records};
+      first = submission.records[0];
+      count = submission.records.length;
+    } else {
+      const params = new URLSearchParams(body);
+      if (params.get('website')) return new Response(null, {status: 400});
+      first = parseRound(params);
+      id = params.get('submission_id') || randomUUID();
+      payload = {record: first};
+      count = 1;
+    }
+    if (typeof id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)) {
       throw new InputError('Invalid submission reference. Reload the exercise.');
     }
     const store = getStore({name: 'ai-classroom-rounds', consistency: 'strong'});
-    const folder = record.student_code === '__deployment_check__' ? 'checks' : 'rounds';
-    const key = folder + '/' + record.experiment + '/' + id + '.json';
-    const result = await store.setJSON(key, {received_at: new Date().toISOString(), record}, {onlyIfNew: true});
+    const folder = first.student_code === '__deployment_check__' ? 'checks' : 'rounds';
+    const key = folder + '/' + first.experiment + '/' + id + '.json';
+    const result = await store.setJSON(key, {received_at: new Date().toISOString(), ...payload}, {onlyIfNew: true});
     if (!result.modified) {
       const existing = await store.get(key, {type: 'json'});
-      if (JSON.stringify(existing?.record) !== JSON.stringify(record)) {
-        return Response.json({error: 'This round was already recorded with different answers. Reload to start a new entry.'}, {status: 409});
+      const field = batch ? 'records' : 'record';
+      if (JSON.stringify(existing?.[field]) !== JSON.stringify(payload[field])) {
+        return Response.json({error: 'An earlier version of this submission was already saved. Your changes have not been submitted.'}, {status: 409});
       }
     }
-    if (!request.headers.get('accept')?.includes('application/json')) {
+    if (!batch && !request.headers.get('accept')?.includes('application/json')) {
       return Response.redirect(new URL('/research-demo-thanks.html', request.url), 303);
     }
-    return Response.json({receipt: id}, {status: result.modified ? 201 : 200, headers: {'Cache-Control': 'no-store'}});
+    return Response.json({receipt: id, count}, {status: result.modified ? 201 : 200, headers: {'Cache-Control': 'no-store'}});
   } catch (error) {
     const inputError = error instanceof InputError;
     return Response.json({error: inputError ? error.message : 'Storage is temporarily unavailable. Please retry.'},

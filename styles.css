@@ -409,16 +409,42 @@ footer p { margin: 0; font-size: 0.8rem; }
   .lab-grid { grid-template-columns: 1fr; }
 }
 
-.ai-round-page .participation-intro { margin-bottom: 22px; }
-.ai-round-page .prompt-example { margin: 20px 0; color: var(--ink-soft); }
-.prompt-example summary { font-weight: 650; cursor: pointer; }
-.prompt-example p { margin: 10px 0 0; }
-.ai-fields { display: grid; gap: 16px; min-width: 0; margin: 0; padding: 0; border: 0; }
-.ai-fields legend { padding: 0; margin-bottom: 14px; font-size: 1.16rem; font-weight: 700; }
-.ai-fields input[readonly] { background: #f5f4f1; }
-.ai-fields textarea { min-height: 75px; }
+.ai-round-page { max-width: 1180px; }
+.ai-round-page .participation-intro { margin-bottom: 14px; }
+.ai-round-page .participation-intro h1 { margin-bottom: 12px; }
+.ai-round-page .prompt-example { margin-bottom: 26px; color: var(--ink-soft); }
+.prompt-example summary, .row-extras summary { color: var(--signal); font-weight: 650; cursor: pointer; }
+.prompt-example p { margin: 8px 0; }
+.sheet-session { max-width: 600px; margin-bottom: 30px; }
+.ai-round-form h2 { margin-bottom: 4px; }
+.sheet-help { font-size: .94rem; color: var(--ink-soft); }
+.round-sheet { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.round-sheet th, .round-sheet td { padding: 7px 5px; text-align: left; vertical-align: top; }
+.round-sheet thead th { color: var(--ink-soft); font-size: .8rem; }
+.round-sheet tbody tr { border-top: 1px solid var(--line); }
+.round-sheet tbody th { width: 4%; padding-top: 14px; color: var(--muted); }
+.round-sheet td:nth-child(2) { width: 32%; }
+.round-sheet td:nth-child(3) { width: 18%; }
+.round-sheet[data-experiment="fruit-budget"] td:nth-child(2) { width: 21%; }
+.round-sheet[data-experiment="fruit-budget"] td:nth-child(3) { width: 12%; }
+.round-sheet input:not([type=checkbox]), .round-sheet textarea { width: 100%; min-width: 0; border: 1px solid var(--line-strong); border-radius: 6px; background: white; font: inherit; color: var(--ink); padding: 7px; }
+.round-sheet textarea { resize: vertical; vertical-align: top; }
+.sheet-cell > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.row-extras { min-width: 74px; }
+.row-extras details { padding: 7px 0; }
+.row-extras .field, .row-extras .no-numbers { margin-top: 8px; }
+.row-extras .field > span, .no-numbers { font-size: .8rem; }
+.row-extras textarea { min-height: 60px; }
+.sheet-actions { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: flex-end; gap: 18px; padding: 12px 8px; border-top: 1px solid var(--line); background: var(--paper); }
+.round-status { margin: 0 auto 0 0; color: var(--signal); font-size: .9rem; }
 .ai-round-page [hidden] { display: none; }
-.round-status { margin: 0; color: var(--signal); }
-.round-status:empty { display: none; }
 .round-receipt a { display: inline-block; margin: 12px; }
-.no-numbers { font-size: .9rem; }
+@media (max-width: 800px) {
+  .round-sheet, .round-sheet tbody { display: block; }
+  .round-sheet thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .round-sheet tbody tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 12px; margin: 10px 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .round-sheet tbody th, .round-sheet tbody td, .round-sheet[data-experiment] tbody td { width: auto; padding: 0; }
+  .round-sheet tbody th, .round-sheet td:nth-child(2), .round-sheet .row-extras { grid-column: 1 / -1; }
+  .row-index::before { content: "Round "; }
+  .sheet-cell > span { display: block; position: static; width: auto; height: auto; clip-path: none; font-size: .8rem; font-weight: 650; }
+}

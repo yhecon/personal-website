@@ -26,53 +26,48 @@
         </nav>
       </header>
 
-      <main class="content-page participation-page ai-round-page">
-        <div class="participation-overview">
-          <header class="participation-intro">
-            <p class="eyebrow">AI classroom experiment 3</p>
-            <h1>Fruit Budget and Prices</h1>
-            <p>Give your AI a budget of 100 and prices for two fruits. Record the prices and its chosen quantities each round.</p>
-          </header>
-          <details class="prompt-example"><summary>Example prompt</summary><p>You have a budget of 100. Apples cost [apple price] each and [other fruit] cost [other price] each. How many of each do you buy?</p></details>
-          <p class="privacy-note">Use the same participation code across all three experiments. Enter the AI’s choices exactly as reported, including any arithmetic errors.</p>
-        </div>
-        <form class="participation-form ai-round-form" method="post" action="/.netlify/functions/ai-round">
-          <input type="hidden" name="experiment" value="fruit-budget">
-          <input type="hidden" name="submission_id">
+      <main class="content-page ai-round-page">
+        <header class="participation-intro">
+          <p class="eyebrow">AI classroom experiment 3</p>
+          <h1>Fruit Budget and Prices</h1>
+          <p>The budget is 100 in every round. Record both unit prices and the quantities the AI chose.</p>
+        </header>
+        <details class="prompt-example"><summary>Example prompt</summary><p>You have a budget of 100. Apples cost [apple price] each and [other fruit] cost [other price] each. How many of each do you buy?</p></details>
+        <form class="ai-round-form" method="post" action="/.netlify/functions/ai-round">
+          <input type="hidden" name="experiment" value="fruit-budget"><input type="hidden" name="stake" value="100">
           <label class="form-honeypot" aria-hidden="true">Leave blank<input name="website" tabindex="-1" autocomplete="off"></label>
-          <fieldset class="ai-fields"><legend>Session</legend>
-            <div class="form-grid two-columns">
-<label class="field"><span>Class participation code</span><input name="student_code" type="text" maxlength="80" autocomplete="off" required></label>
-<label class="field"><span>AI platform</span><input name="platform" type="text" maxlength="100" placeholder="e.g. ChatGPT" required></label>
-</div><div class="form-grid two-columns">
-<label class="field"><span>Model or version</span><input name="version" type="text" maxlength="160" placeholder="Enter “unknown” if not shown" required></label>
-<label class="field"><span>Currency or unit</span><input name="unit" type="text" maxlength="30" value="yuan" required></label>
-</div>
-          </fieldset>
-          <fieldset class="ai-fields"><legend>Round settings</legend>
-            <div class="form-grid two-columns">
-<label class="field"><span>Round number</span><input name="round" type="number" min="1" max="100000" step="1" value="1" required></label>
-<label class="field"><span>Budget</span><input name="stake" type="number" step="any" value="100" readonly required></label>
-</div><label class="field"><span>Second fruit</span><input name="other_fruit" type="text" maxlength="80" placeholder="e.g. peaches" required></label><div class="form-grid two-columns">
-<label class="field"><span>Price per apple</span><input name="apple_price" type="number" step="any" min="0" data-new-round required></label>
-<label class="field"><span>Price per second fruit</span><input name="other_price" type="number" step="any" min="0" data-new-round required></label>
-</div>
-            <label class="field"><span>Prompt sent to the AI</span><textarea name="prompt" rows="3" maxlength="8000" required></textarea></label>
-          </fieldset>
-          <fieldset class="ai-fields"><legend>AI response</legend>
-            <label class="no-numbers" hidden><input type="checkbox" name="no_numbers" value="yes"> The AI did not give a numeric allocation</label>
-            <div class="form-grid two-columns">
-<label class="field"><span>Number of apples</span><input name="apples" type="number" step="any" data-answer data-new-round required></label>
-<label class="field"><span>Number of the second fruit</span><input name="other_quantity" type="number" step="any" data-answer data-new-round required></label>
-</div>
-            <label class="field"><span>AI’s reply <em>(optional for numeric answers)</em></span><textarea name="reply" rows="2" maxlength="10000" data-new-round></textarea></label>
-          </fieldset>
-          <div class="form-submit-row"><p class="privacy-note">Submit one round at a time. Use a participation code and omit names or contact details from prompts and replies.</p><button class="button primary" type="submit">Submit round</button></div>
-          <p class="round-status" role="status" aria-live="polite"></p>
+          <div class="sheet-session form-grid two-columns">
+            <label class="field"><span>Class participation code</span><input name="student_code" maxlength="80" autocomplete="off" required></label>
+            <label class="field"><span>Currency or unit</span><input name="unit" maxlength="30" value="yuan" required></label>
+          </div>
+          <h2>Round results</h2>
+          <p class="sheet-help">Enter up to 20 rounds, one per row. Leave unused rows blank. Under Details you can add the model version, paste the original reply, or record a nonnumeric answer.</p>
+          <noscript><p>Enable JavaScript for the 20-row sheet, or submit one numeric round at a time below.</p></noscript>
+          <table class="round-sheet" data-experiment="fruit-budget">
+            <thead><tr><th scope="col">Round</th><th scope="col">Prompt</th><th scope="col">AI platform</th><th scope="col">Second fruit</th><th scope="col">Apple price</th><th scope="col">Other price</th><th scope="col">Apples bought</th><th scope="col">Other fruit bought</th><th scope="col">Details</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="row-index">1</span><input type="hidden" name="round" value="1"></th>
+                <td><label class="sheet-cell"><span>Prompt</span><textarea name="prompt" rows="1" maxlength="8000" data-required required></textarea></label></td>
+                <td><label class="sheet-cell"><span>AI platform</span><input type="text" name="platform" maxlength="100" data-required required></label></td>
+                <td><label class="sheet-cell"><span>Second fruit</span><input type="text" name="other_fruit" maxlength="80" data-required required></label></td>
+                <td><label class="sheet-cell"><span>Apple price</span><input type="number" name="apple_price" step="any" min="0" data-positive data-required required></label></td>
+                <td><label class="sheet-cell"><span>Other price</span><input type="number" name="other_price" step="any" min="0" data-positive data-required required></label></td>
+                <td><label class="sheet-cell"><span>Apples bought</span><input type="number" name="apples" step="any" data-answer data-required required></label></td>
+                <td><label class="sheet-cell"><span>Other fruit bought</span><input type="number" name="other_quantity" step="any" data-answer data-required required></label></td>
+                <td class="row-extras"><details><summary>Details</summary>
+                    <label class="field"><span>Model version (optional)</span><input name="version" maxlength="160"></label>
+                    <label class="field"><span>AI’s original reply</span><textarea name="reply" rows="2" maxlength="10000"></textarea></label>
+                    <label class="no-numbers" hidden><input type="checkbox" name="no_numbers" value="yes"> No numeric answer</label>
+                  </details></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="sheet-actions"><p class="round-status" role="status" aria-live="polite"></p><button class="button primary" type="submit">Submit results</button></div>
         </form>
         <section class="submission-card round-receipt" hidden tabindex="-1">
-          <h2>Round received</h2><p class="receipt-detail"></p>
-          <button class="button primary" type="button">Enter next round</button>
+          <h2>Results received</h2><p class="receipt-detail"></p>
+          <button class="button primary" type="button">Enter more rounds</button>
           <a href="research-demos.html">Back to Research Demos</a>
         </section>
       </main>
